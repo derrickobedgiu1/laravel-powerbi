@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Config;
 use InterWorks\PowerBI\Classes\PowerBIConnectorBase;
 use InterWorks\PowerBI\Connectors\PowerBIAzureUser;
 use InterWorks\PowerBI\Connectors\PowerBIServicePrincipal;
+use InterWorks\PowerBI\DTO\ActivityEventsResponse;
+use InterWorks\PowerBI\DTO\Capacities;
 use InterWorks\PowerBI\DTO\Dashboard;
 use InterWorks\PowerBI\DTO\Dashboards;
 use InterWorks\PowerBI\DTO\Groups;
@@ -15,11 +17,11 @@ use InterWorks\PowerBI\DTO\ScanRequest;
 use InterWorks\PowerBI\DTO\ScanResult;
 use InterWorks\PowerBI\Enums\ConnectionAccountType;
 use InterWorks\PowerBI\Exceptions\AccountTypeRestrictedException;
+use InterWorks\PowerBI\Requests\Admin\Activity\GetActivityEvents;
 use InterWorks\PowerBI\Requests\Admin\Workspaces\GetScanResult;
 use InterWorks\PowerBI\Requests\Admin\Workspaces\GetScanStatus;
 use InterWorks\PowerBI\Requests\Admin\Workspaces\PostWorkspaceInfo;
-use InterWorks\PowerBI\DTO\ActivityEventsResponse;
-use InterWorks\PowerBI\Requests\Admin\Activity\GetActivityEvents;
+use InterWorks\PowerBI\Requests\Capacities\GetCapacities;
 use InterWorks\PowerBI\Requests\Dashboards\GetDashboardInGroup;
 use InterWorks\PowerBI\Requests\Dashboards\GetDashboardsInGroup;
 use InterWorks\PowerBI\Requests\Groups\GetGroups;
@@ -299,6 +301,18 @@ class PowerBI
     }
 
     /**
+     * Get all capacities visible to the current connector.
+     *
+     * Useful as a lightweight connectivity check and to surface which
+     * Power BI capacity (display name, SKU, region) the tenant is on.
+     */
+    public static function getCapacities(): Capacities
+    {
+        /** @var Capacities */
+        return static::send(new GetCapacities);
+    }
+
+    /**
      * Get reports in a specific group.
      *
      * @param  string  $groupId  The group (workspace) ID
@@ -417,8 +431,8 @@ class PowerBI
      * returned request directly when you need to follow continuation tokens.
      *
      * @param  string  $startDateTime  Window start e.g. '2024-01-01T00:00:00'
-     * @param  string  $endDateTime    Window end e.g. '2024-01-01T00:59:59' (max 1 hour)
-     * @param  string|null  $filter    OData filter e.g. "Activity eq 'ViewReport'"
+     * @param  string  $endDateTime  Window end e.g. '2024-01-01T00:59:59' (max 1 hour)
+     * @param  string|null  $filter  OData filter e.g. "Activity eq 'ViewReport'"
      */
     public static function getActivityEvents(
         string $startDateTime,
@@ -495,6 +509,7 @@ class PowerBI
 
         // Common request namespaces to search
         $namespaces = [
+            "InterWorks\\PowerBI\\Requests\\Capacities\\{$className}",
             "InterWorks\\PowerBI\\Requests\\Groups\\{$className}",
             "InterWorks\\PowerBI\\Requests\\Reports\\{$className}",
             "InterWorks\\PowerBI\\Requests\\Dashboards\\{$className}",

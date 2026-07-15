@@ -30,22 +30,21 @@ class PostWorkspaceInfo extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param array<int, string> $workspaceIds The workspace IDs to scan (1 to 100).
-     * @param bool $datasetSchema Return dataset schema (tables, columns, measures). Requires enhanced metadata scanning.
-     * @param bool $datasetExpressions Return dataset expressions (DAX and Mashup queries). Requires enhanced metadata scanning.
-     * @param bool $lineage Return lineage info (upstream dataflows, tiles, data source IDs).
-     * @param bool $datasourceDetails Return data source details.
-     * @param bool $getArtifactUsers Return user details for each item.
+     * @param  array<int, string>  $workspaceIds  The workspace IDs to scan (1 to 100).
+     * @param  bool  $datasetSchema  Return dataset schema (tables, columns, measures). Requires enhanced metadata scanning.
+     * @param  bool  $datasetExpressions  Return dataset expressions (DAX and Mashup queries). Requires enhanced metadata scanning.
+     * @param  bool  $lineage  Return lineage info (upstream dataflows, tiles, data source IDs).
+     * @param  bool  $datasourceDetails  Return data source details.
+     * @param  bool  $getArtifactUsers  Return user details for each item.
      */
     public function __construct(
         protected readonly array $workspaceIds,
-        protected readonly bool  $datasetSchema = true,
-        protected readonly bool  $datasetExpressions = false,
-        protected readonly bool  $lineage = false,
-        protected readonly bool  $datasourceDetails = false,
-        protected readonly bool  $getArtifactUsers = false,
-    )
-    {
+        protected readonly bool $datasetSchema = true,
+        protected readonly bool $datasetExpressions = false,
+        protected readonly bool $lineage = false,
+        protected readonly bool $datasourceDetails = false,
+        protected readonly bool $getArtifactUsers = false,
+    ) {
         $count = count($this->workspaceIds);
 
         if ($count < 1 || $count > 100) {

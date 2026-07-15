@@ -30,8 +30,8 @@ class GetActivityEvents extends Request
 
     /**
      * @param  string|null  $startDateTime  Window start in ISO 8601 format e.g. '2024-01-01T00:00:00'
-     * @param  string|null  $endDateTime    Window end in ISO 8601 format e.g. '2024-01-01T00:59:59' (max 1 hour after start)
-     * @param  string|null  $filter         OData filter e.g. "Activity eq 'ViewReport'"
+     * @param  string|null  $endDateTime  Window end in ISO 8601 format e.g. '2024-01-01T00:59:59' (max 1 hour after start)
+     * @param  string|null  $filter  OData filter e.g. "Activity eq 'ViewReport'"
      * @param  string|null  $continuationToken  Token from a previous response page
      */
     public function __construct(
